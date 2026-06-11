@@ -1,0 +1,571 @@
+/* ==========================================================================
+   VARIÁVEIS (DESIGN SYSTEM) & CONFIGURAÇÕES BASE
+   ========================================================================== */
+:root {
+    /* Paleta de Cores */
+    --color-black: #0a0c10;
+    --color-dark-gray: #161b22;
+    --color-gray: #21262d;
+    --color-light-gray: #8b949e;
+    --color-text-white: #f0f6fc;
+    
+    /* Tons de Azul */
+    --color-blue-deep: #001f3f;
+    --color-blue-mid: #0056b3;
+    --color-blue-bright: #0076ff;
+    --color-blue-cyan: #00f0ff;
+
+    /* Gradientes Exigidos */
+    --grad-linear-vertical: linear-gradient(180deg, var(--color-black) 0%, var(--color-blue-deep) 100%);
+    --grad-linear-horizontal: linear-gradient(90deg, var(--color-blue-mid) 0%, var(--color-blue-cyan) 100%);
+    --grad-radial-dark: radial-gradient(circle at center, #1a233a 0%, var(--color-black) 70%);
+    --grad-mixed: linear-gradient(135deg, rgba(0,86,179,0.8) 0%, rgba(0,240,255,0.4) 100%), radial-gradient(circle at top right, #161b22, #0a0c10);
+    --grad-hover: linear-gradient(90deg, var(--color-blue-cyan) 0%, var(--color-blue-mid) 100%);
+    --grad-text: linear-gradient(45deg, #ffffff 30%, var(--color-blue-cyan) 100%);
+
+    /* Tipografia */
+    --font-title: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* Reset Geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-black);
+    background-image: var(--grad-radial-dark);
+    background-attachment: fixed;
+    color: var(--color-text-white);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+/* Títulos Globais */
+h1, h2, h3, h4 {
+    font-family: var(--font-title);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   HEADER COMPONENT (FLEXBOX)
+   ========================================================================== */
+.main-header {
+    background-color: rgba(10, 12, 16, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-white);
+    text-decoration: none;
+}
+
+/* Gradiente Textual aplicado na logo secundária */
+.logo span {
+    background: var(--grad-linear-horizontal);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-text-white);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--color-light-gray);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--color-blue-cyan);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+/* ==========================================================================
+   HERO SECTION (MÚLTIPLOS GRADIENTES & LAYOUT)
+   ========================================================================== */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    padding-top: 80px; /* Evitar sobreposição com header */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+/* Overlay sutil em gradiente */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, var(--color-black) 0%, rgba(10,12,16,0.3) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.badge {
+    background: rgba(0, 240, 255, 0.1);
+    border: 1px solid var(--color-blue-cyan);
+    color: var(--color-blue-cyan);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: var(--grad-text);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--color-light-gray);
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Botão com Gradiente Dinâmico no Hover */
+.btn-gradient {
+    display: inline-block;
+    background: var(--grad-linear-horizontal);
+    color: var(--color-black);
+    font-weight: 600;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
+}
+
+.btn-gradient:hover {
+    background: var(--grad-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.5);
+}
+
+/* ==========================================================================
+   CONTAINER E COMPONENTES ESTRUTURAIS
+   ========================================================================== */
+.main-container {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 14fr 6fr; /* Grid Principal (Conteúdo vs Sidebar) */
+    gap: 3rem;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--grad-linear-horizontal);
+}
+
+/* ==========================================================================
+   POSTS EM DESTAQUE (FLEXBOX + BORDAS COM GRADIENTE)
+   ========================================================================== */
+.featured-section {
+    margin-bottom: 4rem;
+}
+
+.featured-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.card-featured {
+    position: relative;
+    background-color: var(--color-dark-gray);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito de borda em gradiente sutil */
+.card-gradient-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--grad-linear-vertical);
+}
+
+.card-body {
+    padding: 2rem;
+    padding-left: 2.5rem;
+}
+
+.card-category {
+    color: var(--color-blue-cyan);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.card-body h3 {
+    margin: 0.5rem 0 1rem 0;
+    font-size: 1.4rem;
+}
+
+.card-body p {
+    color: var(--color-light-gray);
+    margin-bottom: 1.5rem;
+}
+
+.card-link {
+    color: var(--color-text-white);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Hover effects combinados */
+.card-featured:hover {
+    transform: translateX(5px);
+    box-shadow: -5px 5px 20px rgba(0, 86, 179, 0.2);
+}
+
+.card-featured:hover .card-link {
+    color: var(--color-blue-cyan);
+}
+
+/* ==========================================================================
+   POSTS RECENTES (GRID SECTION)
+   ========================================================================== */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.grid-card {
+    background-color: var(--color-dark-gray);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-gray);
+    transition: all 0.3s ease;
+}
+
+.grid-card-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.grid-card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.grid-card-content h3 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.grid-card-content p {
+    color: var(--color-light-gray);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.btn-card {
+    border: 1px solid var(--color-gray);
+    color: var(--color-text-white);
+    padding: 0.6rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.grid-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 240, 255, 0.4);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+}
+
+.grid-card:hover .btn-card {
+    background-color: var(--color-blue-mid);
+    border-color: var(--color-blue-mid);
+}
+
+/* ==========================================================================
+   SIDEBAR COMPONENT (FLEXBOX INTERNO)
+   ========================================================================== */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.widget {
+    background-color: var(--color-dark-gray);
+    border: 1px solid var(--color-gray);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.widget h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--color-gray);
+    padding-bottom: 0.5rem;
+}
+
+/* Widget: Autor */
+.widget-author {
+    text-align: center;
+}
+
+.widget-author .avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 1rem auto;
+    background: var(--grad-linear-horizontal);
+    padding: 3px; /* Simula borda gradiente */
+}
+
+.widget-author p {
+    font-size: 0.9rem;
+    color: var(--color-light-gray);
+}
+
+/* Widget: Categorias */
+.widget-categories ul {
+    list-style: none;
+}
+
+.widget-categories li {
+    margin-bottom: 0.8rem;
+}
+
+.widget-categories a {
+    color: var(--color-light-gray);
+    text-decoration: none;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.widget-categories a:hover {
+    color: var(--color-blue-cyan);
+}
+
+/* Widget: Newsletter Form */
+#newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+#newsletter-form input {
+    background-color: var(--color-gray);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.8rem;
+    border-radius: 4px;
+    color: white;
+    font-family: var(--font-body);
+}
+
+#newsletter-form input:focus {
+    outline: none;
+    border-color: var(--color-blue-cyan);
+}
+
+.newsletter-message {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+.newsletter-message.success {
+    color: #2ecc71;
+    display: block;
+}
+
+.newsletter-message.error {
+    color: #e74c3c;
+    display: block;
+}
+
+/* ==========================================================================
+   FOOTER COMPONENT
+   ========================================================================== */
+.main-footer {
+    background-color: var(--color-black);
+    border-top: 1px solid var(--color-gray);
+    padding: 2rem 0;
+    margin-top: 6rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--color-light-gray);
+}
+
+.footer-links a {
+    color: var(--color-light-gray);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--color-blue-cyan);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE-FIRST)
+   ========================================================================== */
+
+/* Telas menores/Celulares (Abaixo de 768px) */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
+        display: none; /* Controlado via JS */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-black);
+        border-bottom: 1px solid var(--color-gray);
+        padding: 1.5rem;
+    }
+
+    .nav-menu.active {
+        display: block;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 1.2rem;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr; /* Coluna única no mobile */
+        gap: 2.5rem;
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr; /* Grid de posts vira uma coluna */
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links a {
+        margin: 0 0.7rem;
+    }
+}
+
+/* Ajustes finos para tablets (Entre 769px e 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 12fr 8fr;
+        gap: 1.5rem;
+    }
+}
